@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_department_details_tree" model="ir.ui.view">
+        <field name="name">department.details.tree</field>
+        <field name="model">department.details</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="department_name"/>
+                <field name="description"/>
+                <field name="head_of_department"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_department_details_form" model="ir.ui.view">
+        <field name="name">department.details.form</field>
+        <field name="model">department.details</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="department_name"/>
+                        <field name="description"/>
+                        <field name="head_of_department"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_department_details" model="ir.actions.act_window">
+        <field name="name">department.details</field>
+        <field name="res_model">department.details</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_hospital_management" name="Hospital Management"/>
+    <menuitem id="menu_department_details" name="Departments" parent="menu_hospital_management" action="action_department_details"/>" 
+
+ </odoo>   

@@ -21,6 +21,8 @@ class Doctor(models.Model):
     specialization = fields.Char(string='Specialization')
     department = fields.Char(string='Department')
     qualification = fields.Char(string='Qualification')
+
+    head_of_department_ids = fields.One2many('department.details', 'head_of_department', string='Head of Department')
     
 
 
