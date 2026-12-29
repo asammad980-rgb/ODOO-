@@ -8,6 +8,7 @@
     'data': [
         'security/ir.model.access.csv',
         'views/patient_views.xml',
+        'views/doctor_views.xml'
     ],
     'application' : True,
     'installable' : True

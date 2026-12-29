@@ -11,4 +11,15 @@ class Patient(models.Model):
         ('female','Female'),
         ('other','Other')
         ], string='Gender')
+    blood_group = fields.Selection([
+        ('a+','A+'),
+        ('a-','A-'),
+        ('b+','B+'),
+        ('b-','B-'),
+        ('ab+','AB+'),
+        ('ab-','AB-'),
+        ('o+','O+'),
+        ('o-','O-')], string = 'Blood Group')
+    address = fields.Text(string='Address')
+    phone_number = fields.Integer(string='Phone Number')
     

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_doctor_details_tree" model="ir.ui.view">
+        <field name="name">doctor.details.tree</field>
+        <field name="model">doctor.details</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="doctor_name"/>
+                <field name="gender"/>
+                <field name="specialization"/>
+                <field name="department"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_doctor_details_form" model="ir.ui.view">
+        <field name="name">doctor.details.form</field>
+        <field name="model">doctor.details</field>
+        <field name = "arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name ="doctor_name"/>
+                        <field name ="gender"/>
+                        <field name ="date_of_birth"/>
+                        <field name ="phone_number"/>
+
+                        <field name ="email"/>
+                        <field name ="address"/>
+                        <field name ="state"/>
+                        <field name ="pin_code"/>
+
+                        <field name ="specialization"/>
+                        <field name ="department"/>
+                        <field name ="qualification"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>   
+
+    <record id="action_doctor_details" model="ir.actions.act_window">
+        <field name="name">doctor.details</field>
+        <field name="res_model">doctor.details</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_hospital_management" name="Hospital Management"/>
+    <menuitem id="menu_doctor_details" name="Doctors" parent="menu_hospital_management" action="action_doctor_details"/>
+
+</odoo>
