@@ -20,17 +20,21 @@
         <field name = "arch" type="xml">
             <form>
                 <sheet>
-                    <group>
+                    <group string="Doctor Information">
                         <field name ="doctor_name"/>
                         <field name ="gender"/>
                         <field name ="date_of_birth"/>
                         <field name ="phone_number"/>
+                    </group>
 
+                    <group string="Contact Information">
                         <field name ="email"/>
                         <field name ="address"/>
                         <field name ="state"/>
                         <field name ="pin_code"/>
-
+                    </group>
+                    
+                    <group string="Professional Information">
                         <field name ="specialization"/>
                         <field name ="department"/>
                         <field name ="qualification"/>

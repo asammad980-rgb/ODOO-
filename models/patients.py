@@ -21,5 +21,8 @@ class Patient(models.Model):
         ('o+','O+'),
         ('o-','O-')], string = 'Blood Group')
     address = fields.Text(string='Address')
-    phone_number = fields.Integer(string='Phone Number')
+    phone_number = fields.Char(string='Phone Number')
+    email = fields.Char(string= 'Email')
+    emergency_name = fields.Char(string='Emergency Contact Name')
+    emergency_contact = fields.Char(string='Emergency Contact Number')
     

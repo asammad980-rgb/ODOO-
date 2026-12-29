@@ -19,13 +19,19 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
-                    <group>
+                    <group string="Patient Information">
                         <field name="patient_name"/>
                         <field name="date_of_birth"/>
                         <field name="gender"/>
                         <field name="blood_group"/>
-                        <field name="address"/>
+                    </group>
+
+                    <group string="Contact Information">
                         <field name="phone_number"/>
+                        <field name="address"/>
+                        <field name="email"/>
+                        <field name="emergency_name"/>
+                        <field name="emergency_contact"/>
                     </group>
                 </sheet>
             </form>
