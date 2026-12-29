@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_patient_details_tree" model="ir.ui.view">
+        <field name="name">patient.details.tree</field>
+        <field name="model">patient.details</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="patient_name"/>
+                <field name="date_of_birth"/>
+                <field name="gender"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_patient_details_form" model="ir.ui.view">
+        <field name="name">patient.details.form</field>
+        <field name="model">patient.details</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="patient_name"/>
+                        <field name="date_of_birth"/>
+                        <field name="gender"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_patient_details" model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="res_model">patient.details</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_hospital_management" name="Hospital Management"/>
+    <menuitem id="menu_patient_details" name="Patients" parent="menu_hospital_management" action="action_patient_details"/>
+
+</odoo>
