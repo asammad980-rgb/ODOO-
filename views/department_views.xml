@@ -5,7 +5,7 @@
         <field name="model">department.details</field>
         <field name="arch" type="xml">
             <tree>
-                <field name="department_name"/>
+                <field name="name"/>
                 <field name="description"/>
                 <field name="head_of_department"/>
             </tree>
@@ -19,9 +19,11 @@
             <form>
                 <sheet>
                     <group>
-                        <field name="department_name"/>
+                        <field name="name"/>
                         <field name="description"/>
                         <field name="head_of_department"/>
+                        <field name="doctor_ids" widget="many2many_tags"/>
+                        <field name="available_beds"/>
                     </group>
                 </sheet>
             </form>

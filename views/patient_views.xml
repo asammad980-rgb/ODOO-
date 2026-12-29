@@ -6,7 +6,7 @@
         <field name="model">patient.details</field>
         <field name="arch" type="xml">
             <tree>
-                <field name="patient_name"/>
+                <field name="name"/>
                 <field name="date_of_birth"/>
                 <field name="gender"/>
             </tree>
@@ -20,19 +20,23 @@
             <form>
                 <sheet>
                     <group string="Patient Information">
-                        <field name="patient_name"/>
+                        <field name="name"/>
                         <field name="date_of_birth"/>
                         <field name="gender"/>
                         <field name="blood_group"/>
                     </group>
-
-                    <group string="Contact Information">
-                        <field name="phone_number"/>
-                        <field name="address"/>
-                        <field name="email"/>
-                        <field name="emergency_name"/>
-                        <field name="emergency_contact"/>
-                    </group>
+                    
+                    <notebook>
+                        <page string="Contact Information">
+                            <group>
+                                <field name="phone_number"/>
+                                <field name="address"/>
+                                <field name="email"/>
+                                <field name="emergency_name"/>
+                                <field name="emergency_contact"/>
+                            </group>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>

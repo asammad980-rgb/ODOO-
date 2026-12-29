@@ -6,7 +6,7 @@
         <field name="model">doctor.details</field>
         <field name="arch" type="xml">
             <tree>
-                <field name="doctor_name"/>
+                <field name="name"/>
                 <field name="gender"/>
                 <field name="specialization"/>
                 <field name="department"/>
@@ -21,24 +21,32 @@
             <form>
                 <sheet>
                     <group string="Doctor Information">
-                        <field name ="doctor_name"/>
+                        <field name ="name"/>
                         <field name ="gender"/>
                         <field name ="date_of_birth"/>
                         <field name ="phone_number"/>
                     </group>
 
-                    <group string="Contact Information">
-                        <field name ="email"/>
-                        <field name ="address"/>
-                        <field name ="state"/>
-                        <field name ="pin_code"/>
-                    </group>
-                    
-                    <group string="Professional Information">
-                        <field name ="specialization"/>
-                        <field name ="department"/>
-                        <field name ="qualification"/>
-                    </group>
+                    <notebook>
+                        <page string="Contact Information">
+                            <group>
+                                <field name ="email"/>
+                                <field name ="address"/>
+                                <field name ="state"/>
+                                <field name ="pin_code"/>
+                            </group>
+                        </page>
+            
+
+                        <page string="Professional Information">
+                            <group>
+                                <field name ="specialization"/>
+                                <field name ="department"/>
+                                <field name ="qualification"/>
+                                <field name ="department_ids" widget="many2many_tags"/>
+                            </group>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>

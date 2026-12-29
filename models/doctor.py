@@ -4,7 +4,7 @@ class Doctor(models.Model):
     _name = 'doctor.details'
     _description = 'doctor master'
 
-    doctor_name = fields.Char(string='Doctor Name', required=True)
+    name = fields.Char(string='Doctor Name', required=True)
     gender = fields.Selection([
         ('male','Male'),
         ('female','Female'),
@@ -23,8 +23,8 @@ class Doctor(models.Model):
     qualification = fields.Char(string='Qualification')
 
     head_of_department_ids = fields.One2many('department.details', 'head_of_department', string='Head of Department')
-    
 
+    department_ids = fields.Many2many('department.details', 'doctor_ids', string='Department')    
 
 
     
