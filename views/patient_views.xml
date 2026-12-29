@@ -23,6 +23,9 @@
                         <field name="patient_name"/>
                         <field name="date_of_birth"/>
                         <field name="gender"/>
+                        <field name="blood_group"/>
+                        <field name="address"/>
+                        <field name="phone_number"/>
                     </group>
                 </sheet>
             </form>

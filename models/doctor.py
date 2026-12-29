@@ -16,7 +16,7 @@ class Doctor(models.Model):
     email = fields.Char(string='Email')
     address = fields.Text(string='Address')
     state = fields.Char(string='State')
-    pin_code = fields.Integer(string='Pin Code')
+    pin_code = fields.Char(string='Pin Code')
 
     specialization = fields.Char(string='Specialization')
     department = fields.Char(string='Department')
