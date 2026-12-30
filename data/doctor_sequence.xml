@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_doctor_details" model="ir.sequence">
+        <field name="name">Doctor Sequence</field>
+        <field name="code">doctor.details</field>
+        <field name="prefix">DOC</field>
+        <field name="padding">4</field>
+        <field name="number_increment">1</field>
+    </record>
+</odoo>

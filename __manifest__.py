@@ -7,6 +7,8 @@
     'depends' : ['base'],
     'data': [
         'security/ir.model.access.csv',
+        'data/patient_sequence.xml',
+        'data/doctor_sequence.xml',
         'views/patient_views.xml',
         'views/doctor_views.xml',
         'views/department_views.xml'
