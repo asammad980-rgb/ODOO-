@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id ="view_appointment_details_tree" model="ir.ui.view">
+        <field name="name">appointment.details.tree</field>
+        <field name="model">appointment.details</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="date_of_birth"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_appointment_details_from" model="ir.ui.view">
+        <field name="name">appointment.details.form</field>
+        <field name="model">appointment.details</field>
+        <field name="arch" type="xml">
+            <form>
+
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirm,ongoing,done"/>
+                    <button name="action_confirm" type="object" string="Confirm" invisible="state != 'draft'" class="oe_highlight"/>
+                    <button name="action_ongoing" type="object" string="Ongoing" invisible="state != 'confirm'" class="oe_highlight"/>
+                    <button name="action_done" type="object" string="Done" invisible="state != 'ongoing'" class="oe_highlight"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'done'"/>
+                    <button name="action_invoice" type="object" string="Create Invoice" invisible="state != 'done'" class="oe_highlight"/>
+                </header>
+
+                <sheet>
+                    <group string="Consulting Information">
+                        <field name="name"/>
+                        <field name="doctor"/>
+                        <field name="department"/>
+                        <field name="appointment_date"/>
+                        <field name="status"/>
+                        <field name="payment_status"/>
+                    </group>
+
+                    <group string="Personal Information">
+                        <field name="date_of_birth"/>
+                        <field name="gender"/>
+                        <field name="blood_group"/>
+                        <field name="address"/>
+                        <field name="phone_number"/>
+                        <field name="email"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_appointment_details" model="ir.actions.act_window">
+        <field name="name">appointment.details</field>
+        <field name="res_model">appointment.details</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_hospital_management" name="Hospital Management"/>
+    <menuitem id="menu_appointment_details" name="Appointment" parent="menu_hospital_management" action="action_appointment_details"/>
+</odoo>

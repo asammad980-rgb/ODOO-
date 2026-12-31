@@ -11,7 +11,8 @@
         'data/doctor_sequence.xml',
         'views/patient_views.xml',
         'views/doctor_views.xml',
-        'views/department_views.xml'
+        'views/department_views.xml',
+        'views/appointment_views.xml'
     ],
     'application' : True,
     'installable' : True

@@ -11,6 +11,7 @@ class Doctor(models.Model):
         ('female','Female'),
         ('others','Others')], string='Gender')
     date_of_birth = fields.Date(string='Date Of Birth')
+    active = fields.Boolean(string='Active', default=True)
 
 #contact
     phone_number = fields.Char(string='Phone Number')

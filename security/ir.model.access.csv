@@ -2,3 +2,4 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_patient_details,access_patient_details,model_patient_details,base.group_user,1,1,1,1
 access_doctor_details,access_doctor_details,model_doctor_details,base.group_user,1,1,1,1
 access_department_details,access_department_details,model_department_details,base.group_user,1,1,1,1
+access_appointment_details,access_appointment_details,model_appointment_details,base.group_user,1,1,1,1
