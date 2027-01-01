@@ -26,6 +26,7 @@ class Patient(models.Model):
     email = fields.Char(string= 'Email')
     emergency_name = fields.Char(string='Emergency Contact Name')
     emergency_contact = fields.Char(string='Emergency Contact Number')
+    partner_id = fields.Many2one('res.partner', string='Patient Contact')
 
     _sql_constraints = [
     ('patient_id_unique', 'unique(patient_id)', 'Patient ID must be unique!')
@@ -37,7 +38,6 @@ class Patient(models.Model):
             if vals.get('patient_id', 'New') == 'New':
                 vals['patient_id'] = self.env['ir.sequence'].next_by_code('patient.details') or 'New'
             return super(Patient, self).create(vals_list)
-
 
 
 

@@ -1,10 +1,11 @@
 from odoo import models, fields
+from odoo.exceptions import UserError
 
 class Appointment(models.Model) :
     _name = 'appointment.details'
     _description = 'booking master'
 
-    name=fields.Char(string='Patient Name', required=True)
+    patient_id=fields.Many2one('patient.details', string='Patient', required=True)
     doctor=fields.Many2one('doctor.details', string='Doctor', required=True)
     department=fields.Many2one('department.details', string='department', required=True)
     appointment_date=fields.Date(string='Appointment Date', required=True)
@@ -39,6 +40,8 @@ class Appointment(models.Model) :
         ('cancel','Cancel')
     ], default="draft")  
 
+    invoice_id = fields.Many2one('account.move', string='Invoice')
+
     def action_confirm(self) :
         for rec in self :
             rec.state ="confirm"
@@ -56,7 +59,33 @@ class Appointment(models.Model) :
             rec.state = "cancel"
 
     def action_invoice(self) :
-        for rec in self :
-            rec.state = "invoice"
+        self.ensure_one()
 
-    
+        product = self.env['product.product'].search([('name','=','Consultation')], limit=1)
+        if not product:
+            raise UserError("Consultation product not found. Please create a product named 'Consultation'.")
+
+        invoice_vals = {
+            'move_type': 'out_invoice',
+            'partner_id': self.patient_id.partner_id.id,
+            'invoice_date': fields.Date.context_today(self),
+            'invoice_line_ids': [(0,0,{
+                'product_id': product.id,
+                'name': 'Consultation',
+                'quantity':1,
+                'price_unit': product.lst_price,
+            })],
+        }
+
+        invoice = self.env['account.move'].create(invoice_vals)
+        self.invoice_id = invoice.id
+
+        return {
+                    'type': 'ir.actions.act_window',
+                    'name': 'Invoice',
+                    'res_model': 'account.move',
+                    'view_mode': 'form',
+                    'res_id': invoice.id,
+                    'target': 'current',
+                }
+        

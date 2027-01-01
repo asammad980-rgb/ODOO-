@@ -4,7 +4,7 @@
     'license' : 'LGPL-3',
     'version' : '1.2',
     'category' : 'Hospital',
-    'depends' : ['base'],
+    'depends' : ['base','account'],
     'data': [
         'security/ir.model.access.csv',
         'data/patient_sequence.xml',

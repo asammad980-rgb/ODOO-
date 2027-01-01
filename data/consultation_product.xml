@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_consultation" model="product.product">
+        <field name="name">Consultation</field>
+        <field name="type">service</field>
+        <field name="list_price">500.00</field>
+        <field name="sale_ok">True</field>
+        <field name="purchase_ok">False</field>
+    </record>
+</odoo>
