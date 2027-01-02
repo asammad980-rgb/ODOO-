@@ -5,7 +5,7 @@ class Patient(models.Model):
     _description = 'patient master'
 
     patient_id = fields.Char(required=True, copy=False, readonly=True, default='New',string='Patient ID')
-    name = fields.Char(string='Patient Name', required=True)
+    name = fields.Many2one('res.partner', ondelete='cascade', string='Patient Name', required=True)
     date_of_birth = fields.Date(string='Date of Birth')
     gender = fields.Selection([
         ('male','Male'),

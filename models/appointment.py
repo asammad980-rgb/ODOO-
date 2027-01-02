@@ -9,11 +9,6 @@ class Appointment(models.Model) :
     doctor=fields.Many2one('doctor.details', string='Doctor', required=True)
     department=fields.Many2one('department.details', string='department', required=True)
     appointment_date=fields.Date(string='Appointment Date', required=True)
-    status=fields.Boolean(string='Active', required=True)
-    payment_status=fields.Selection([
-        ('paid','Paid'),
-        ('unpaid','Unpaid')
-    ] , string='Payment Status', required=True)
     date_of_birth=fields.Date(string='Date of Birth')
     gender=fields.Selection([
         ('male','Male'),
@@ -88,4 +83,16 @@ class Appointment(models.Model) :
                     'res_id': invoice.id,
                     'target': 'current',
                 }
+
+    def action_view_invoice(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Customer Invoice',
+            'view_mode': 'tree,form',
+            'count' : self.invoice_id.id,
+            'res_model': 'account.move',
+            'res_id': self.invoice_id.id,
+            'target': 'current'
+        }
         
